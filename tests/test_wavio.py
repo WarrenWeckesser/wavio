@@ -229,8 +229,9 @@ class TestWavio:
                               (2, -2**15+1, 0, 2**15-1),
                               (3, -2**23+1, 0, 2**23-1),
                               (4, -2**31+1, 0, 2**31-1)])
-    def test_scale_limits(self, sampwidth, low, mid, high):
-        data = np.array([-1.0, 0.0, 1.0])
+    @pytest.mark.parametrize('dtype', [np.float16, np.float32, np.float64])
+    def test_scale_limits(self, sampwidth, low, mid, high, dtype):
+        data = np.array([-1.0, 0.0, 1.0], dtype=dtype)
         filename = 'testdata.wav'
         with tempfile.TemporaryDirectory() as d:
             os.chdir(d)
