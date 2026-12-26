@@ -35,7 +35,6 @@ setup(
     license="BSD-2-Clause",
     url="https://github.com/WarrenWeckesser/wavio",
     classifiers=[
-        "License :: OSI Approved :: BSD License",
         "Intended Audience :: Developers",
         "Operating System :: OS Independent",
         "Programming Language :: Python :: 3.10",
