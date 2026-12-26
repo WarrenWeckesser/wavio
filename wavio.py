@@ -431,10 +431,9 @@ def write(file: BinaryIO | str,
         raise ValueError('clip must be one of "ignore", "warn" or "raise".')
 
     data_arr = _np.asarray(data)
-
     if sampwidth is None:
         if (not _np.issubdtype(data_arr.dtype, _np.integer)
-                or data_arr.itemsize) > 4:
+                or data_arr.itemsize > 4):
             raise ValueError('when data.dtype is not an 8-, 16-, or 32-bit '
                              'integer type, sampwidth must be specified.')
         sampwidth = cast(_sampwidth_t, data_arr.itemsize)

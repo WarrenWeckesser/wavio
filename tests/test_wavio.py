@@ -269,3 +269,12 @@ class TestWavio:
                                  2**23 - 2, 2**23 - 1, 2**23 - 1])
             actual = w.data[:, 0]
             np.testing.assert_array_equal(actual, expected)
+
+    @pytest.mark.parametrize('dtype', [np.float32, np.float64, np.int64])
+    def test_write_missing_sampwidth(self, dtype):
+        data = np.array([1, 2, 3, 4], dtype=dtype)
+        filename = 'testdata.wav'
+        with tempfile.TemporaryDirectory() as d:
+            os.chdir(d)
+            with pytest.raises(ValueError, match="sampwidth must be specified"):
+                wavio.write(filename, data, rate=8000)
