@@ -251,7 +251,8 @@ def _float_to_integer(x, sampwidth, scale=None, clip="warn"):
         midpoint = 0
         int_max = 2**(nbits - 1) - 1
 
-    scaled_x = x / scale
+    # Even a 32-bit float cannot represent the 32-bit PCM endpoints exactly.
+    scaled_x = _np.divide(x, scale, dtype=_np.result_type(x, scale, _np.float64))
     if _np.any(scaled_x > 1) or _np.any(scaled_x < -1 - 1/c):
         msg = (f'Some data values have been clipped.  With scale={scale}, the '
                'interval of input values that will not be clipped '
@@ -261,7 +262,7 @@ def _float_to_integer(x, sampwidth, scale=None, clip="warn"):
         elif clip == "raise":
             raise ClippedDataError(msg)
 
-    y = midpoint + _round_with_half_towards_zero(x/scale*c)
+    y = midpoint + _round_with_half_towards_zero(scaled_x*c)
     return _np.clip(y, int_min, int_max).astype(_sampwidth_dtypes[sampwidth])
 
 
