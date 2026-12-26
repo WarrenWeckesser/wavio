@@ -252,6 +252,18 @@ class TestWavio:
             w = wavio.read(filename)
             np.testing.assert_equal(w.data, np.array([[0, 0, 1, 128, 255]]).T)
 
+    @pytest.mark.parametrize('sampwidth, midpoint',
+                             [(1, 128), (2, 0), (3, 0), (4, 0)])
+    def test_float_scale_auto_silence(self, sampwidth, midpoint, tmp_path):
+        filename = str(tmp_path / 'silence.wav')
+        data = np.zeros((5, 2))
+        with np.errstate(divide='raise', invalid='raise'):
+            wavio.write(filename, data, rate=8000, scale="auto",
+                        sampwidth=sampwidth)
+        w = wavio.read(filename)
+        assert w.sampwidth == sampwidth
+        np.testing.assert_array_equal(w.data, np.full(data.shape, midpoint))
+
     def test_float_scale_auto(self):
         d = 1/(2**23 - 0.5)
         data = 4*np.array([-1.0 - 0.96*d, -1.0 - 0.01*d,

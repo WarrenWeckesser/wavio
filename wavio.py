@@ -239,6 +239,9 @@ def _float_to_integer(x, sampwidth, scale=None, clip="warn"):
     if scale == "auto":
         scale = max(_np.max(_np.r_[x[x > 0], 0]),
                     _np.max(_np.r_[-x[x < 0], 0])/(1 + 1/c))
+        # Silent input has no peak, so use the default nonzero scale.
+        if scale == 0:
+            scale = 1.0
     elif scale is None:
         scale = 1.0
 
